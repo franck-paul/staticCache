@@ -1,31 +1,35 @@
-# Static Cache plugin installation
+# Installation du plugin Static Cache
 
 [![Release](https://img.shields.io/github/v/release/franck-paul/staticCache)](https://github.com/franck-paul/staticCache/releases)
 [![Date](https://img.shields.io/github/release-date/franck-paul/staticCache)](https://github.com/franck-paul/staticCache/releases)
 [![Issues](https://img.shields.io/github/issues/franck-paul/staticCache)](https://github.com/franck-paul/staticCache/issues)
 [![License](https://img.shields.io/github/license/franck-paul/staticCache)](https://github.com/franck-paul/staticCache/blob/main/LICENSE)
 
+## Présentation
+
+Met en cache les pages du blog sous forme statique afin de réduire le travail effectué pour les servir.
+
 ## Configuration
 
-Add the following constants in your main config.php file:
+Ajoutez les constantes suivantes au fichier principal `config.php` :
 
-* `DC_SC_CACHE_ENABLE` : set to false to disable caching system (default false)
+* `DC_SC_CACHE_ENABLE` : définissez cette constante sur `false` pour désactiver le cache (valeur par défaut : `false`).
 
-Optionnally:
+En option :
 
-* `DC_SC_CACHE_DIR`    : full path to cache directory (default: dcstaticcache in your cache directory)
+* `DC_SC_CACHE_DIR` : chemin complet du répertoire de cache (par défaut : `dcstaticcache` dans le répertoire de cache de Dotclear).
 
-* `DC_SC_CACHE_BLOGS_ON` : list of blogs ID that should be cached (default: all blogs will be cached)
-* `DC_SC_CACHE_BLOGS_OFF` : list of blogs ID that must not be cached
+* `DC_SC_CACHE_BLOGS_ON` : liste des identifiants des blogs à mettre en cache (par défaut, tous les blogs sont mis en cache).
+* `DC_SC_CACHE_BLOGS_OFF` : liste des identifiants des blogs à exclure du cache.
 
-  Notes:
-    * List of blogs ID must be given using a comma separated list, without any spaces, example: `mainblog,default`
-    * `DC_SC_CACHE_BLOGS_OFF` has higher priority than `DC_SC_CACHE_BLOGS_ON`
+  Remarques :
+    * Indiquez les identifiants des blogs dans une liste séparée par des virgules, sans espaces, par exemple : `mainblog,default`.
+    * `DC_SC_CACHE_BLOGS_OFF` est prioritaire sur `DC_SC_CACHE_BLOGS_ON`.
 
-* `DC_SC_EXCLUDED_URL` : list of URL types excluded from cache
+* `DC_SC_EXCLUDED_URL` : liste des types d’URL à exclure du cache.
 
-Note : preview and pagespreview URL types are always excluded
+Remarque : les types d’URL `preview` et `pagespreview` sont toujours exclus.
 
-## Hint
+## Conseil
 
-If you want cache to be called before *any* connection to database, add a require statement to `_post_config.php` at the end of your configuration file.
+Pour appeler le cache avant *toute* connexion à la base de données, ajoutez une instruction `require` pour `_post_config.php` à la fin de votre fichier de configuration.
