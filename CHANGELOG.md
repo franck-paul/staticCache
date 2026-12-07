@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.1 — 2026-12-07
+
+- Code review (hardening controls)
+
 ## 8.0 — 2026-11-08
 
 - Create cache file if necessary
