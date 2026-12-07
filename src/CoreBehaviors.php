@@ -20,7 +20,7 @@ use Dotclear\App;
 use Dotclear\Database\Cursor;
 use Dotclear\Database\MetaRecord;
 use Dotclear\Helper\Network\Http;
-use Exception;
+use Throwable;
 
 class CoreBehaviors
 {
@@ -31,7 +31,8 @@ class CoreBehaviors
         }
 
         try {
-            $cache_dir = defined('DC_SC_CACHE_DIR') && is_string($cache_dir = constant('DC_SC_CACHE_DIR')) ? $cache_dir : '';
+            $cache_dir = defined('DC_SC_CACHE_DIR') ? constant('DC_SC_CACHE_DIR') : '';
+            $cache_dir = is_string($cache_dir) ? $cache_dir : '';
             if ($cache_dir !== '') {
                 $cache    = StaticCache::initFromURL($cache_dir, App::blog()->url());
                 $datetime = is_string($datetime = $cursor->strField('blog_upddt', true)) ? $datetime : 'now';
@@ -44,8 +45,8 @@ class CoreBehaviors
                 $curlog->setField('user_id', App::auth()->userID());
                 App::log()->addLog($curlog);
             }
-        } catch (Exception) {
-            // Ignore exceptions
+        } catch (Throwable) {
+            // Ignore errors, including PHP ones
         }
 
         return '';
@@ -61,11 +62,16 @@ class CoreBehaviors
         }
 
         // Check requested URL
-        $excluded = ['preview', 'pagespreview'];
-        // @phpstan-ignore booleanAnd.rightAlwaysTrue (false positive about is_string() and already string constant)
-        $config_excluded = defined('DC_SC_EXCLUDED_URL') && is_string($config_excluded = constant('DC_SC_EXCLUDED_URL')) ? $config_excluded : '';
+        $excluded        = ['preview', 'pagespreview'];
+        $config_excluded = defined('DC_SC_EXCLUDED_URL') ? constant('DC_SC_EXCLUDED_URL') : '';
         if ($config_excluded !== '') {
-            $excluded = array_merge($excluded, explode(',', $config_excluded));
+            $extra = array_filter(
+                array_map(trim(...), explode(',', $config_excluded)),
+                static fn (string $v): bool => $v !== ''
+            );
+            if ($extra !== []) {
+                $excluded = array_merge($excluded, $extra);
+            }
         }
 
         if (App::url()->isType($excluded)) {
@@ -73,7 +79,8 @@ class CoreBehaviors
         }
 
         try {
-            $cache_dir   = defined('DC_SC_CACHE_DIR')     && is_string($cache_dir = constant('DC_SC_CACHE_DIR')) ? $cache_dir : '';
+            $cache_dir   = defined('DC_SC_CACHE_DIR') ? constant('DC_SC_CACHE_DIR') : '';
+            $cache_dir   = is_string($cache_dir) ? $cache_dir : '';
             $request_uri = isset($_SERVER['REQUEST_URI']) && is_string($request_uri = $_SERVER['REQUEST_URI']) ? $request_uri : '';
             if ($cache_dir !== '' && $request_uri !== '') {
                 $staticCache = new StaticCache($cache_dir, md5(Http::getHost()));
@@ -121,8 +128,8 @@ class CoreBehaviors
                     $staticCache->dropPage($request_uri);
                 }
             }
-        } catch (Exception) {
-            // Ignore exceptions
+        } catch (Throwable) {
+            // Ignore errors, including PHP ones
         }
 
         return '';
@@ -139,7 +146,8 @@ class CoreBehaviors
         }
 
         try {
-            $cache_dir   = defined('DC_SC_CACHE_DIR')     && is_string($cache_dir = constant('DC_SC_CACHE_DIR')) ? $cache_dir : '';
+            $cache_dir   = defined('DC_SC_CACHE_DIR') ? constant('DC_SC_CACHE_DIR') : '';
+            $cache_dir   = is_string($cache_dir) ? $cache_dir : '';
             $request_uri = isset($_SERVER['REQUEST_URI']) && is_string($request_uri = $_SERVER['REQUEST_URI']) ? $request_uri : '';
             if ($cache_dir !== '' && $request_uri !== '') {
                 $staticCache = new StaticCache($cache_dir, md5(Http::getHost()));
@@ -156,8 +164,8 @@ class CoreBehaviors
                     }
                 }
             }
-        } catch (Exception) {
-            // Ignore exceptions
+        } catch (Throwable) {
+            // Ignore errors, including PHP ones
         }
 
         return '';

@@ -138,7 +138,7 @@ class StaticCache
         fwrite($fp, $content_type . "\n");
 
         // Additional headers
-        $remove_headers = ['Date', 'Last-Modified', 'Cache-Control'];
+        $remove_headers = ['Date', 'Last-Modified', 'Cache-Control', 'Content-Type'];
         foreach ($headers as $header) {
             // Ignore some headers as:
             // Date: Mon, 14 Feb 2022 15:29:55 GMT
@@ -231,9 +231,8 @@ class StaticCache
             return false;
         }
 
-        // This first header might be not necessary (it should already be in stored headers in cache file)
+        // Standard headers
         header('Content-Type: ' . $content_type . '; charset=UTF-8');
-
         header('X-Dotclear-Static-Cache: true; mtime: ' . $page_mtime);
 
         // Send additionnal cached headers (up to 1st empty line)

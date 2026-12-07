@@ -32,7 +32,9 @@ class Prepend
             define('DC_SC_CACHE_DIR', App::config()->cacheRoot() . DIRECTORY_SEPARATOR . 'dcstaticcache');
         }
 
-        return self::status(My::checkContext(My::PREPEND) && (bool) DC_SC_CACHE_ENABLE && function_exists('touch'));
+        $enabled = constant('DC_SC_CACHE_ENABLE') === true;
+
+        return self::status(My::checkContext(My::PREPEND) && $enabled && function_exists('touch'));
     }
 
     public static function process(): bool

@@ -33,7 +33,8 @@ class StaticCache extends MaintenanceTask
 
     public function execute(): bool|int
     {
-        $cache_dir = defined('DC_SC_CACHE_DIR') && is_string($cache_dir = constant('DC_SC_CACHE_DIR')) ? $cache_dir : '';
+        $cache_dir = defined('DC_SC_CACHE_DIR') ? constant('DC_SC_CACHE_DIR') : '';
+        $cache_dir = is_string($cache_dir) ? $cache_dir : '';
         if ($cache_dir !== '' && is_dir($cache_dir)) {
             Files::deltree($cache_dir);
         }

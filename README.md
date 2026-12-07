@@ -13,7 +13,7 @@ Met en cache les pages du blog sous forme statique afin de réduire le travail e
 
 Ajoutez les constantes suivantes au fichier principal `config.php` :
 
-* `DC_SC_CACHE_ENABLE` : définissez cette constante sur `false` pour désactiver le cache (valeur par défaut : `false`).
+* `DC_SC_CACHE_ENABLE` : définissez cette constante sur `false` pour désactiver le cache (valeur par défaut : `false`), sinon mettez `true`.
 
 En option :
 
